@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Analysis List</title>
+  <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+  <h1>판매 데이터 분석 대시보드 (Demo)</h1>
+  <div id="kpis">
+    <div class="card mb-2"><div class="card-body">총 매출: {{ 0 }}</div></div>
+  </div>
+  <canvas id="salesChart" width="800" height="300"></canvas>
+  <script src="/static/js/chart.js"></script>
+  <script src="/static/js/sales_timeseries.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+// Chart.js shim placeholder for demo

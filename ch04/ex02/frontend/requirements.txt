@@ -1,0 +1,6 @@
+streamlit==1.30.0
+httpx==0.24.0
+pandas==2.1.0
+altair==4.2.2
+plotly==5.15.0
+streamlit-autorefresh==0.0.4

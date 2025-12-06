@@ -1,0 +1,4 @@
+body { background:#fff; }
+.user-message { text-align: left; margin: 5px; padding:8px; background:#e9ecef; border-radius:8px; display:inline-block;}
+.assistant-message { text-align: right; margin: 5px; padding:8px; background:#d1ecf1; border-radius:8px; display:inline-block; float:right;}
+#chat-box { background-color: #f8f9fa; border-radius: 5px; }

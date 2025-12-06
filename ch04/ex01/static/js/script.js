@@ -1,0 +1,1 @@
+console.log('Jinja2 Template Example Loaded');

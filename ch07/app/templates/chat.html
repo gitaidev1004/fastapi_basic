@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>실시간 챗봇</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>실시간 챗봇</h2>
+    <div id="chat-box" class="border p-3 mb-3" style="height:400px; overflow-y:auto;">
+        {% for msg in messages %}
+            <div class="{{ 'user-message' if msg.role=='user' else 'assistant-message' }}">{{ msg.content }}</div>
+        {% endfor %}
+    </div>
+    <div class="input-group">
+        <input type="text" id="user-input" class="form-control" placeholder="메시지를 입력하세요">
+        <button id="send-btn" class="btn btn-primary">전송</button>
+    </div>
+</div>
+<script src="/static/js/chat.js"></script>
+</body>
+</html>

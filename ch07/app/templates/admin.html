@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>관리자 대시보드</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h2>관리자 대시보드</h2>
+    <table class="table table-striped">
+        <thead><tr><th>세션 ID</th><th>사용자 ID</th><th>생성 시각</th></tr></thead>
+        <tbody>
+        {% for conv in conversations %}
+            <tr><td>{{ conv.id }}</td><td>{{ conv.user_id }}</td><td>{{ conv.created_at }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>맞춤 추천</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <script src="/static/js/jquery.min.js"></script>
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>{{ user_name }}님을 위한 추천 상품</h2>
+        <div id="recommendation-list" class="row">
+            {% for product in recommendations %}
+            <div class="col-md-3 mb-3">
+                <div class="card h-100">
+                    <img src="{{ product.image_url }}" class="card-img-top" alt="{{ product.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text">{{ product.description }}</p>
+                        <p class="card-text fw-bold">₩{{ product.price }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <script>
+        function loadRecommendations(type="hybrid") {
+            let userId = {{ user_id }};
+            let url = `/recommend/${type}?user_id=${userId}&top_n=8`;
+            $("#recommendation-list").html('<div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>');
+            $.get(url, function(data){
+                let list = $("#recommendation-list");
+                list.empty();
+                data.recommendations.forEach(function(product){
+                    let card = `<div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <img src="${product.image_url}" class="card-img-top" alt="${product.name}">
+                            <div class="card-body">
+                                <h5 class="card-title">${product.name}</h5>
+                                <p class="card-text">${product.description}</p>
+                                <p class="card-text fw-bold">₩${product.price}</p>
+                            </div>
+                        </div>
+                    </div>`;
+                    list.append(card);
+                });
+            }).fail(function(){ $("#recommendation-list").html("<p class='text-danger'>추천 데이터를 불러오지 못했습니다.</p>"); });
+        }
+        $(document).ready(loadRecommendations);
+    </script>
+</body>
+</html>

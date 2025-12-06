@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+joblib
+prophet; python_version>="3.8"
+sqlalchemy
+fpdf

@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy==2.0.28
+asyncpg
+psycopg[binary]
+pydantic

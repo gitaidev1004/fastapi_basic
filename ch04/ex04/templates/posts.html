@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}게시판 - FastAPI Demo{% endblock %}
+
+{% block content %}
+<h2>게시판</h2>
+{% if note %}
+  <div class="note">{{ note }}</div>
+{% endif %}
+
+<ul class="post-list">
+  {% for post in posts %}
+    <li class="post-item">
+      <h3>{{ post.title }}</h3>
+      <p class="meta">ID: {{ post.id }} · 작성일: {{ post.created_at }}</p>
+      <p>{{ post.content }}</p>
+    </li>
+  {% else %}
+    <li>표시할 게시글이 없습니다.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
